@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}" />
+{% endblock %}
+
+{% block content %}
+
+<!-- ── Result Hero ────────────────────────────────────────────────────────── -->
+<section class="result-hero">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <div class="result-badge-wrap">
+                    <span class="result-confidence-badge">
+                        <i class="bi bi-graph-up-arrow me-1"></i>
+                        {{ report.confidence }}% Confidence
+                    </span>
+                </div>
+                <h1 class="result-disease-name">{{ report.disease }}</h1>
+                <p class="result-description">{{ report.description }}</p>
+
+                <!-- Entered symptoms -->
+                <div class="entered-symptoms">
+                    {% for sym in symptoms %}
+                    <span class="sym-pill">{{ sym.replace('_', ' ') | title }}</span>
+                    {% endfor %}
+                </div>
+
+                <a href="{{ url_for('prediction.symptom_input') }}"
+                   class="btn btn-outline-custom mt-4">
+                    <i class="bi bi-arrow-left me-1"></i> Check Again
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Report Cards ───────────────────────────────────────────────────────── -->
+<section class="result-cards-section">
+    <div class="container">
+        <div class="row gy-4">
+
+            <!-- Precautions -->
+            <div class="col-lg-6">
+                <div class="report-card precaution-card">
+                    <div class="report-card-header">
+                        <div class="report-icon"><i class="bi bi-shield-plus"></i></div>
+                        <h5>Precautions</h5>
+                    </div>
+                    <ul class="report-list">
+                        {% if report.precautions %}
+                            {% for item in report.precautions %}
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                {{ item | title }}
+                            </li>
+                            {% endfor %}
+                        {% else %}
+                            <li class="text-muted">No precautions data available.</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Medications -->
+            <div class="col-lg-6">
+                <div class="report-card medication-card">
+                    <div class="report-card-header">
+                        <div class="report-icon"><i class="bi bi-capsule"></i></div>
+                        <h5>Medications</h5>
+                    </div>
+                    <ul class="report-list">
+                        {% if report.medications %}
+                            {% for item in report.medications %}
+                            <li>
+                                <i class="bi bi-capsule-pill"></i>
+                                {{ item }}
+                            </li>
+                            {% endfor %}
+                        {% else %}
+                            <li class="text-muted">No medication data available.</li>
+                        {% endif %}
+                    </ul>
+                    <p class="card-disclaimer">
+                        <i class="bi bi-exclamation-circle me-1"></i>
+                        Always consult a licensed physician before taking any medication.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Diet Plan -->
+            <div class="col-lg-6">
+                <div class="report-card diet-card">
+                    <div class="report-card-header">
+                        <div class="report-icon"><i class="bi bi-apple"></i></div>
+                        <h5>Recommended Diet</h5>
+                    </div>
+                    <ul class="report-list">
+                        {% if report.diet %}
+                            {% for item in report.diet %}
+                            <li>
+                                <i class="bi bi-circle-fill dot"></i>
+                                {{ item }}
+                            </li>
+                            {% endfor %}
+                        {% else %}
+                            <li class="text-muted">No diet data available.</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Workout -->
+            <div class="col-lg-6">
+                <div class="report-card workout-card">
+                    <div class="report-card-header">
+                        <div class="report-icon"><i class="bi bi-bicycle"></i></div>
+                        <h5>Workout Recommendations</h5>
+                    </div>
+                    <ul class="report-list">
+                        {% if report.workout %}
+                            {% for item in report.workout %}
+                            <li>
+                                <i class="bi bi-lightning-charge-fill"></i>
+                                {{ item }}
+                            </li>
+                            {% endfor %}
+                        {% else %}
+                            <li class="text-muted">No workout data available.</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+
+        </div><!-- /row -->
+
+        <!-- Action buttons -->
+        <div class="result-actions text-center mt-5">
+            <button onclick="window.print()" class="btn btn-outline-secondary me-2">
+                <i class="bi bi-printer me-1"></i> Print Report
+            </button>
+            <a href="{{ url_for('prediction.symptom_input') }}"
+               class="btn btn-primary-custom">
+                <i class="bi bi-arrow-clockwise me-1"></i> New Analysis
+            </a>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="result-disclaimer text-center mt-4">
+            <i class="bi bi-info-circle me-1"></i>
+            This report is generated by an AI model for informational purposes only.
+            Please consult a qualified healthcare professional for clinical decisions.
+        </div>
+    </div>
+</section>
+
+{% endblock %}

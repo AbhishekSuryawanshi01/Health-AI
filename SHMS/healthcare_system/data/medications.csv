@@ -1,0 +1,42 @@
+Disease,Medication_1,Medication_2,Medication_3,Medication_4,Medication_5
+Fungal infection,Antifungal Cream,Fluconazole,Clotrimazole,Terbinafine,Ketoconazole
+Allergy,Antihistamines,Decongestants,Loratadine,Cetirizine,Nasal corticosteroids
+GERD,Antacids,Proton pump inhibitors,H-2-receptor blockers,Metoclopramide,Bethanechol
+Chronic cholestasis,Ursodeoxycholic acid,Cholestyramine,Rifampicin,Naltrexone,Antihistamines
+Drug Reaction,Antihistamines,Corticosteroids,Epinephrine,Activated charcoal,Supportive care
+Peptic ulcer diseae,Antibiotics,Proton pump inhibitors,H-2-receptor blockers,Antacids,Bismuth subsalicylate
+AIDS,Antiretroviral therapy,Nucleoside reverse transcriptase inhibitors,Protease inhibitors,Integrase inhibitors,CCR5 antagonists
+Diabetes,Metformin,Insulin,Sulfonylureas,DPP-4 inhibitors,GLP-1 receptor agonists
+Gastroenteritis,Oral rehydration salts,Antiemetics,Antidiarrheal agents,Antibiotics if bacterial,Probiotics
+Bronchial Asthma,Bronchodilators,Corticosteroids,Long-acting beta agonists,Leukotriene modifiers,Theophylline
+Hypertension,ACE inhibitors,Beta-blockers,Calcium channel blockers,Diuretics,ARBs
+Migraine,Triptans,Ergotamine,Pain relievers,Anti-nausea drugs,CGRP antagonists
+Cervical spondylosis,NSAIDs,Muscle relaxants,Corticosteroid injections,Antidepressants,Anticonvulsants
+Paralysis (brain hemorrhage),Anticoagulants,Blood pressure medication,Anti-seizure drugs,Corticosteroids,Mannitol
+Jaundice,Liver tonics,Antiviral drugs,Corticosteroids,Ursodeoxycholic acid,Supportive care
+Malaria,Chloroquine,Artemisinin-based therapy,Quinine,Primaquine,Doxycycline
+Chicken pox,Acyclovir,Antihistamines,Calamine lotion,Acetaminophen,Valacyclovir
+Dengue,Acetaminophen,Oral rehydration,IV fluids,Platelet transfusion,Supportive care
+Typhoid,Ciprofloxacin,Azithromycin,Ceftriaxone,Amoxicillin,Supportive care
+hepatitis A,Supportive care,Rest,Adequate nutrition,Hydration,Vaccination
+Hepatitis B,Antiviral drugs,Interferon,Entecavir,Tenofovir,Lamivudine
+Hepatitis C,Direct-acting antivirals,Sofosbuvir,Ledipasvir,Ribavirin,Interferon
+Hepatitis D,Interferon alfa,Antiviral drugs,Liver transplant,Supportive care,Bulevirtide
+Hepatitis E,Supportive care,Rest,Adequate nutrition,Hydration,Ribavirin in severe cases
+Alcoholic hepatitis,Corticosteroids,Pentoxifylline,Nutritional support,Vitamin supplements,Abstinence
+Tuberculosis,Isoniazid,Rifampicin,Pyrazinamide,Ethambutol,Streptomycin
+Common Cold,Antihistamines,Decongestants,Cough suppressants,Acetaminophen,Vitamin C
+Pneumonia,Antibiotics,Antiviral drugs,Fever reducers,Cough medicine,Supplemental oxygen
+Dimorphic hemmorhoids(piles),Fiber supplements,Stool softeners,Topical treatments,Hemorrhoidectomy,Sclerotherapy
+Heart attack,Aspirin,Thrombolytics,Antiplatelet agents,Beta-blockers,ACE inhibitors
+Varicose veins,Compression stockings,Sclerotherapy,Laser treatment,Endovenous ablation,Vein stripping
+Hypothyroidism,Levothyroxine,Synthetic T4,Liothyronine,Natural desiccated thyroid,Selenium supplements
+Hyperthyroidism,Methimazole,Propylthiouracil,Beta-blockers,Radioactive iodine,Surgery
+Hypoglycemia,Glucose tablets,Glucagon injection,IV dextrose,Diazoxide,Octreotide
+Osteoarthristis,NSAIDs,Acetaminophen,Corticosteroid injections,Hyaluronic acid,Duloxetine
+Arthritis,NSAIDs,DMARDs,Biologics,Corticosteroids,Hydroxychloroquine
+(vertigo) Paroymsal  Positional Vertigo,Meclizine,Diazepam,Ondansetron,Promethazine,Scopolamine
+Acne,Benzoyl peroxide,Salicylic acid,Retinoids,Antibiotics,Isotretinoin
+Urinary tract infection,Antibiotics,Nitrofurantoin,Trimethoprim,Fosfomycin,Cephalexin
+Psoriasis,Topical corticosteroids,Vitamin D analogues,Retinoids,Biologics,Methotrexate
+Impetigo,Topical mupirocin,Oral antibiotics,Retapamulin,Fusidic acid,Cephalexin

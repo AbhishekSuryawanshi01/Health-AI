@@ -1,0 +1,156 @@
+/* ============================================================
+   result.css — Health report result page styles
+   ============================================================ */
+
+/* ── Result Hero ────────────────────────────────────────────────────────── */
+.result-hero {
+    background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary-dk));
+    padding: 5rem 0 4rem;
+    color: #fff;
+    text-align: center;
+}
+
+.result-badge-wrap { margin-bottom: 1rem; }
+.result-confidence-badge {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    backdrop-filter: blur(6px);
+}
+
+.result-disease-name {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.result-description {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.05rem;
+    max-width: 640px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.8;
+}
+
+.entered-symptoms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+}
+.sym-pill {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* ── Report cards section ───────────────────────────────────────────────── */
+.result-cards-section {
+    padding: 4rem 0 5rem;
+    background: var(--clr-bg);
+}
+
+.report-card {
+    background: #fff;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    height: 100%;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--transition), transform var(--transition);
+}
+.report-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.report-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--clr-border);
+}
+.report-card-header h5 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.report-icon {
+    width: 48px; height: 48px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+/* Card accent colours */
+.precaution-card .report-icon { background: #e6f9f0; color: #1a9e5e; }
+.medication-card  .report-icon { background: #fef3e6; color: #e0820a; }
+.diet-card        .report-icon { background: #edf6ff; color: #2e7dd1; }
+.workout-card     .report-icon { background: #fbe8ff; color: #9b3dc8; }
+
+/* Report lists */
+.report-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+.report-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.93rem;
+    line-height: 1.5;
+}
+.report-list li i {
+    margin-top: 2px;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+}
+
+.precaution-card  .report-list li i { color: #1a9e5e; }
+.medication-card  .report-list li i { color: #e0820a; }
+.diet-card        .report-list li i.dot { color: #2e7dd1; font-size: 0.5rem; margin-top: 7px; }
+.workout-card     .report-list li i { color: #9b3dc8; }
+
+.card-disclaimer {
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--clr-border);
+    font-size: 0.8rem;
+    color: var(--clr-text-muted);
+}
+
+/* ── Result actions & disclaimer ────────────────────────────────────────── */
+.result-actions { }
+.result-disclaimer {
+    font-size: 0.85rem;
+    color: var(--clr-text-muted);
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+/* ── Print ──────────────────────────────────────────────────────────────── */
+@media print {
+    .result-hero {
+        background: var(--clr-primary) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .report-card { break-inside: avoid; }
+}

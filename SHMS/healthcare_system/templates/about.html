@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="inner-hero">
+    <div class="container text-center">
+        <span class="section-tag">About</span>
+        <h1 class="page-title">Smart Healthcare Management System</h1>
+        <p class="page-sub">A B.Tech final-year project bridging machine learning and preventive medicine.</p>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="container">
+        <div class="row gy-5 align-items-center">
+            <div class="col-lg-6">
+                <span class="section-tag">The Problem</span>
+                <h2 class="section-title">Why Early Detection Matters</h2>
+                <p>
+                    Millions of people delay medical attention because they cannot identify
+                    whether their symptoms warrant a doctor visit. By the time a condition is
+                    diagnosed, it may have progressed significantly. HealthAI aims to close
+                    this gap by providing an intelligent first-step triage tool available
+                    to anyone, anywhere, at any time.
+                </p>
+                <p>
+                    Using a <strong>Support Vector Classifier (SVC)</strong> trained on a
+                    curated dataset of 41 diseases and 132 symptoms, the system achieves
+                    high multi-class accuracy and provides actionable guidance beyond a
+                    simple label.
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <div class="tech-stack-card">
+                    <h5 class="mb-3">Technology Stack</h5>
+                    {% set stack = [
+                        ("bi-filetype-py",    "Python 3.11",         "Core language"),
+                        ("bi-lightning",      "Flask 3.0",           "Web framework"),
+                        ("bi-robot",          "Scikit-learn",        "ML / SVC model"),
+                        ("bi-table",          "Pandas & NumPy",      "Data processing"),
+                        ("bi-bootstrap",      "Bootstrap 5",         "Frontend UI"),
+                        ("bi-database",       "CSV Datasets",        "Disease knowledge base")
+                    ] %}
+                    {% for icon, name, desc in stack %}
+                    <div class="stack-item">
+                        <i class="bi {{ icon }}"></i>
+                        <div>
+                            <strong>{{ name }}</strong>
+                            <span>{{ desc }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Pipeline -->
+        <div class="pipeline-section mt-6">
+            <div class="section-header text-center mb-5">
+                <span class="section-tag">Architecture</span>
+                <h2 class="section-title">Technical Pipeline</h2>
+            </div>
+            <div class="pipeline-steps">
+                {% set pipeline = [
+                    ("bi-keyboard", "User Input", "Symptoms entered via interactive chip selector."),
+                    ("bi-arrow-right-circle", "Vectorisation", "Symptom Dictionary converts text to a binary feature vector."),
+                    ("bi-cpu", "SVC Inference", "Trained model predicts the most probable disease."),
+                    ("bi-database-check", "Dataset Lookup", "Description, precautions, medication, diet & workout fetched."),
+                    ("bi-file-medical", "Report Generation", "Comprehensive health report rendered for the user.")
+                ] %}
+                {% for icon, title, desc in pipeline %}
+                <div class="pipeline-step">
+                    <div class="pipeline-dot"><i class="bi {{ icon }}"></i></div>
+                    <div class="pipeline-content">
+                        <h6>{{ title }}</h6>
+                        <p>{{ desc }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

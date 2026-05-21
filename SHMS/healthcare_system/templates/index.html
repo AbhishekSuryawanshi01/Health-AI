@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ── Hero ──────────────────────────────────────────────────────────────── -->
+<section class="hero-section">
+    <div class="hero-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    <div class="container hero-content">
+        <div class="row align-items-center min-vh-85">
+            <div class="col-lg-6 hero-text">
+                <span class="hero-badge">
+                    <i class="bi bi-cpu me-1"></i> AI-Powered Healthcare
+                </span>
+                <h1 class="hero-title">
+                    Understand Your<br/>
+                    <em>Symptoms</em> Better.
+                </h1>
+                <p class="hero-subtitle">
+                    Enter your symptoms and let our Support Vector Classifier — trained on
+                    hundreds of conditions — provide an instant, comprehensive health report
+                    with precautions, medications, diet, and workout guidance.
+                </p>
+                <div class="hero-cta">
+                    <a href="{{ url_for('prediction.symptom_input') }}"
+                       class="btn btn-primary-custom btn-lg me-3">
+                        <i class="bi bi-search-heart me-2"></i>Check Symptoms
+                    </a>
+                    <a href="{{ url_for('main.about') }}"
+                       class="btn btn-outline-custom btn-lg">
+                        Learn More <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">41+</span>
+                        <span class="stat-label">Diseases</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">132</span>
+                        <span class="stat-label">Symptoms</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 hero-visual d-none d-lg-flex">
+                <div class="hero-card-float">
+                    <div class="hf-card hf-card-1">
+                        <i class="bi bi-activity"></i>
+                        <span>Real-time Analysis</span>
+                    </div>
+                    <div class="hero-orb">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+                    <div class="hf-card hf-card-2">
+                        <i class="bi bi-shield-check"></i>
+                        <span>Precautions &amp; Diet</span>
+                    </div>
+                    <div class="hf-card hf-card-3">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <span>SVC Model</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── How it works ───────────────────────────────────────────────────────── -->
+<section class="section-how">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-tag">The Process</span>
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-sub">Three steps to a comprehensive health report.</p>
+        </div>
+        <div class="row gy-4 mt-2">
+            {% set steps = [
+                ("1", "bi-input-cursor-text", "Enter Symptoms",
+                 "Type or select your symptoms from our curated vocabulary of 132 known symptom indicators."),
+                ("2", "bi-cpu",               "AI Analysis",
+                 "Our SVC model converts symptoms into a feature vector and predicts the most probable condition."),
+                ("3", "bi-file-medical",      "Receive Report",
+                 "Get a full report: disease description, precautions, medications, diet plan, and workout advice.")
+            ] %}
+            {% for num, icon, heading, body in steps %}
+            <div class="col-md-4">
+                <div class="how-card">
+                    <div class="how-number">{{ num }}</div>
+                    <div class="how-icon"><i class="bi {{ icon }}"></i></div>
+                    <h5>{{ heading }}</h5>
+                    <p>{{ body }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ── Feature highlights ─────────────────────────────────────────────────── -->
+<section class="section-features">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-tag">Features</span>
+            <h2 class="section-title">Everything in One Place</h2>
+        </div>
+        <div class="row gy-4 mt-2">
+            {% set features = [
+                ("bi-capsule",         "Medication Guidance",   "Suggested common medications associated with the predicted disease."),
+                ("bi-apple",           "Diet Plan",             "Customised dietary recommendations to aid recovery and prevention."),
+                ("bi-bicycle",         "Workout Tips",          "Safe physical-activity advice tailored to your health condition."),
+                ("bi-shield-plus",     "Precautions",           "Step-by-step preventive measures to stop the condition from worsening."),
+                ("bi-journal-medical", "Disease Description",   "Clear, plain-language explanation of the predicted disease."),
+                ("bi-newspaper",       "Health Blog",           "Curated educational articles to keep you informed and proactive.")
+            ] %}
+            {% for icon, heading, body in features %}
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi {{ icon }}"></i>
+                    </div>
+                    <h6>{{ heading }}</h6>
+                    <p>{{ body }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ── CTA Banner ─────────────────────────────────────────────────────────── -->
+<section class="section-cta">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Ready to check your symptoms?</h2>
+            <p>No sign-up required. Results in seconds.</p>
+            <a href="{{ url_for('prediction.symptom_input') }}"
+               class="btn btn-primary-custom btn-lg">
+                <i class="bi bi-search-heart me-2"></i> Start Now
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

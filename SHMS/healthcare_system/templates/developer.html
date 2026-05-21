@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="inner-hero">
+    <div class="container text-center">
+        <span class="section-tag">Developers</span>
+        <h1 class="page-title">Meet the Builders</h1>
+    </div>
+</section>
+
+<section class="developer-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="dev-card">
+                    <div class="dev-avatar">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                    <h2 class="dev-name">Abhishek Suryawanshi & Team</h2>
+                    <p class="dev-role">B.Tech Computer Science &amp; Engineering</p>
+                    <p class="dev-institute">Dr.Babasaheb Ambedkar Technological University Lonere Raigad, 2026</p>
+                    <p class="dev-bio">
+                        Passionate about applying machine learning to real-world problems,
+                        with a focus on healthcare technology and data-driven decision support.
+                        This project was developed as a final-year B.Tech capstone, combining
+                        Python, Flask, and Scikit-learn to build an accessible, AI-powered
+                        health advisory tool.
+                    </p>
+                    <div class="dev-skills">
+                        {% for skill in ["Python", "Machine Learning", "Flask", "Scikit-learn",
+                                         "Pandas", "NumPy", "HTML/CSS", "Bootstrap"] %}
+                        <span class="skill-tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="dev-links mt-4">
+                        <a href="https://github.com/sanketchorghade" class="dev-link">
+                            <i class="bi bi-github"></i> GitHub
+                        </a>
+                        <a href="#" class="dev-link">
+                            <i class="bi bi-linkedin"></i> LinkedIn
+                        </a>
+                        <a href="mailto:abhisheksurywanshi29@gmail.com" class="dev-link">
+                            <i class="bi bi-envelope"></i> Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

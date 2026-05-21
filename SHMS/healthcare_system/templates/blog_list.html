@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="inner-hero">
+    <div class="container text-center">
+        <span class="section-tag">Health Blog</span>
+        <h1 class="page-title">Stay Informed, Stay Healthy</h1>
+        <p class="page-sub">Educational articles to keep you proactive about your wellbeing.</p>
+    </div>
+</section>
+
+<section class="blog-section">
+    <div class="container">
+        <div class="row gy-4">
+            {% for post in posts %}
+            <div class="col-md-6 col-lg-4">
+                <article class="blog-card">
+                    <div class="blog-card-img">
+                        <div class="blog-img-placeholder">
+                            <i class="bi bi-journal-medical"></i>
+                        </div>
+                        <span class="blog-category">{{ post.category }}</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <p class="blog-meta">
+                            <i class="bi bi-calendar3 me-1"></i>{{ post.date }}
+                            &nbsp;·&nbsp;
+                            <i class="bi bi-clock me-1"></i>{{ post.read_time }} min read
+                        </p>
+                        <h5 class="blog-title">{{ post.title }}</h5>
+                        <p class="blog-summary">{{ post.summary }}</p>
+                        <a href="{{ url_for('blog.blog_detail', post_id=post.id) }}"
+                           class="btn btn-outline-custom btn-sm">
+                            Read More <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}
